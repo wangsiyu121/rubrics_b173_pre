@@ -1,29 +1,75 @@
 # Each triple is a tuple: (entity, "isA", property_value) or (entity, "isAn", property_value) for activities.
 # Properties are strings like "Device", "Game", "Food", "Activity", "Location", "Concept", etc.
-# This allows restricting templates to compatible entities. Not all entities are assigned here for brevity; expand as needed.
+# This allows restricting templates to compatible entities.
 ENTITY_PROPERTY_TRIPLES = [
-    # Tech examples
-    ("iPhone", "isA", "Device"),
-    ("Samsung Galaxy", "isA", "Device"),
-    ("MacBook", "isA", "Device"),
-    ("ChatGPT", "isA", "Concept"),
-    ("Python", "isA", "Concept"),
-    # Gaming examples
-    ("Valorant", "isA", "Game"),
-    ("PlayStation 5", "isA", "Device"),
-    ("Genshin Impact", "isA", "Game"),
-    # Cooking examples
-    ("Sourdough", "isA", "Food"),
-    ("Cupcakes", "isA", "Food"),
-    ("Vegan Desserts", "isA", "Food"),
-    # Travel examples
-    ("Hiking", "isA", "Activity"),
-    ("Paris", "isA", "Location"),
-    ("Route 66", "isA", "Location"),
-    # Vlog/Other examples (inferred similarly)
-    ("Morning Routine", "isA", "Activity"),
-    ("Photoshop Tutorials", "isA", "Concept"),
-    ("Exam Prep", "isA", "Activity"),
+    # Tech
+    ("iPhone", "isA", "Device"), ("Samsung Galaxy", "isA", "Device"), ("Google Pixel", "isA", "Device"), ("OnePlus", "isA", "Device"), ("Xiaomi", "isA", "Device"),
+    ("MacBook", "isA", "Device"), ("Dell XPS", "isA", "Device"), ("HP Spectre", "isA", "Device"), ("Lenovo ThinkPad", "isA", "Device"), ("Gaming Laptops", "isA", "Device"),
+    ("Smartwatches", "isA", "Device"), ("Drones", "isA", "Device"), ("Action Cameras", "isA", "Device"), ("Portable Speakers", "isA", "Device"), ("VR Headsets", "isA", "Device"),
+    ("ChatGPT", "isA", "Concept"), ("Midjourney", "isA", "Concept"), ("Bard", "isA", "Concept"), ("AI Ethics", "isA", "Concept"), ("Machine Learning", "isA", "Concept"),
+    ("Python", "isA", "Concept"), ("JavaScript", "isA", "Concept"), ("Java", "isA", "Concept"), ("Web Development", "isA", "Concept"), ("Mobile App Development", "isA", "Concept"),
+    ("Smart Lights", "isA", "Device"), ("Smart Thermostats", "isA", "Device"), ("Security Cameras", "isA", "Device"), ("Voice Assistants", "isA", "Device"), ("Smart Locks", "isA", "Device"),
+
+    # Gaming
+    ("Valorant", "isA", "Game"), ("League of Legends", "isA", "Game"), ("Cyberpunk 2077", "isA", "Game"), ("Steam", "isA", "Concept"), ("Gaming PCs", "isA", "Device"),
+    ("PlayStation 5", "isA", "Device"), ("Xbox Series X", "isA", "Device"), ("Nintendo Switch", "isA", "Device"), ("Console Exclusives", "isA", "Concept"), ("Retro Consoles", "isA", "Device"),
+    ("Genshin Impact", "isA", "Game"), ("Call of Duty Mobile", "isA", "Game"), ("Among Us", "isA", "Game"), ("Clash Royale", "isA", "Game"), ("Mobile Esports", "isA", "Activity"),
+    ("NES", "isA", "Device"), ("Super Nintendo", "isA", "Device"), ("Sega Genesis", "isA", "Device"), ("Arcade Games", "isA", "Game"), ("Emulation", "isA", "Concept"),
+    ("Dota 2", "isA", "Game"), ("CS:GO", "isA", "Game"), ("Overwatch", "isA", "Game"), ("Esports Tournaments", "isA", "Activity"), ("Pro Gamers", "isA", "Concept"),
+    ("Indie Games", "isA", "Game"), ("AAA Titles", "isA", "Game"), ("Game Critics", "isA", "Concept"), ("Early Access Games", "isA", "Game"), ("Remakes", "isA", "Game"),
+
+    # Cooking
+    ("Sourdough", "isA", "Food"), ("Cupcakes", "isA", "Food"), ("Cookies", "isA", "Food"), ("Cakes", "isA", "Food"), ("Bread Making", "isA", "Activity"),
+    ("One-Pan Dinners", "isA", "Food"), ("30-Minute Meals", "isA", "Food"), ("Meal Prep", "isA", "Activity"), ("Sheet Pan Recipes", "isA", "Food"), ("Pasta Dishes", "isA", "Food"),
+    ("Plant-Based Recipes", "isA", "Food"), ("Vegan Desserts", "isA", "Food"), ("Tofu Dishes", "isA", "Food"), ("Meat Substitutes", "isA", "Food"), ("Vegan Baking", "isA", "Activity"),
+    ("Chocolate Cake", "isA", "Food"), ("Ice Cream", "isA", "Food"), ("Pies", "isA", "Food"), ("Puddings", "isA", "Food"), ("Cheesecake", "isA", "Food"),
+    ("BBQ Ribs", "isA", "Food"), ("Steak", "isA", "Food"), ("Burgers", "isA", "Food"), ("Grilled Vegetables", "isA", "Food"), ("Smoked Meats", "isA", "Food"),
+    ("Italian Cuisine", "isA", "Food"), ("Mexican Food", "isA", "Food"), ("Sushi", "isA", "Food"), ("Indian Curries", "isA", "Food"), ("Thai Dishes", "isA", "Food"),
+    ("Vegan", "isA", "Concept"), ("Italian Cuisine", "isA", "Concept"), ("International", "isA", "Concept"),
+
+    # Travel
+    ("Hostels", "isA", "Location"), ("Backpacking", "isA", "Activity"), ("Couchsurfing", "isA", "Activity"), ("Cheap Flights", "isA", "Concept"), ("Travel Hacks", "isA", "Concept"),
+    ("5-Star Resorts", "isA", "Location"), ("Private Villas", "isA", "Location"), ("First Class Travel", "isA", "Activity"), ("Yacht Charters", "isA", "Activity"), ("Fine Dining Experiences", "isA", "Activity"),
+    ("Hiking", "isA", "Activity"), ("Scuba Diving", "isA", "Activity"), ("Skiing", "isA", "Activity"), ("Camping", "isA", "Activity"), ("Safari", "isA", "Activity"),
+    ("Paris", "isA", "Location"), ("Tokyo", "isA", "Location"), ("New York City", "isA", "Location"), ("Rome", "isA", "Location"), ("London", "isA", "Location"),
+    ("Route 66", "isA", "Location"), ("Cross-Country Trips", "isA", "Activity"), ("Van Life", "isA", "Activity"), ("Scenic Drives", "isA", "Activity"), ("Family Road Trips", "isA", "Activity"),
+    ("Underrated Destinations", "isA", "Location"), ("Secret Beaches", "isA", "Location"), ("Local Spots", "isA", "Location"), ("Unexplored Trails", "isA", "Location"), ("Off-the-Beaten-Path", "isA", "Location"),
+    ("Budget Travel", "isA", "Concept"), ("Luxury", "isA", "Concept"),
+
+    # Vlog
+    ("Morning Routine", "isA", "Activity"), ("Evening Routine", "isA", "Activity"), ("Productivity Hacks", "isA", "Concept"), ("What I Eat In A Day", "isA", "Activity"), ("Day in the Life", "isA", "Activity"),
+    ("Family Vacations", "isA", "Activity"), ("Parenting Tips", "isA", "Concept"), ("Kids Activities", "isA", "Activity"), ("Family Challenges", "isA", "Activity"), ("Family Dinners", "isA", "Activity"),
+    ("Study Tips", "isA", "Concept"), ("Dorm Tours", "isA", "Activity"), ("College Life", "isA", "Concept"), ("Exam Prep", "isA", "Activity"), ("Budgeting for Students", "isA", "Concept"),
+    ("Office Vlogs", "isA", "Activity"), ("Work-from-Home Tips", "isA", "Concept"), ("Career Advice", "isA", "Concept"), ("Productivity at Work", "isA", "Concept"), ("Freelance Life", "isA", "Concept"),
+    ("Travel Diaries", "isA", "Activity"), ("Packing Guides", "isA", "Concept"), ("Destination Guides", "isA", "Concept"), ("Solo Travel", "isA", "Activity"), ("Couple Travel", "isA", "Activity"),
+
+    # Tutorial
+    ("Photoshop Tutorials", "isA", "Concept"), ("Excel Tips", "isA", "Concept"), ("Video Editing", "isA", "Activity"), ("Coding Basics", "isA", "Concept"), ("Graphic Design Software", "isA", "Concept"),
+    ("Home Repairs", "isA", "Activity"), ("Craft Projects", "isA", "Activity"), ("Furniture Restoration", "isA", "Activity"), ("Gardening Tips", "isA", "Concept"), ("Car Maintenance", "isA", "Activity"),
+    ("Drawing Lessons", "isA", "Activity"), ("Painting Techniques", "isA", "Concept"), ("Digital Art Tutorials", "isA", "Concept"), ("Sculpting Basics", "isA", "Activity"), ("Art for Beginners", "isA", "Concept"),
+    ("Organization Tips", "isA", "Concept"), ("Money Saving Hacks", "isA", "Concept"), ("Productivity Hacks", "isA", "Concept"), ("Cleaning Hacks", "isA", "Concept"), ("Time Management", "isA", "Concept"),
+    ("Math Explanations", "isA", "Concept"), ("Science Experiments", "isA", "Activity"), ("Language Learning", "isA", "Activity"), ("History Lessons", "isA", "Concept"), ("Coding for Kids", "isA", "Concept"),
+
+    # Review
+    ("Smartphone Reviews", "isA", "Concept"), ("Laptop Reviews", "isA", "Concept"), ("Beauty Product Reviews", "isA", "Concept"), ("Home Appliance Reviews", "isA", "Concept"), ("Gadget Reviews", "isA", "Concept"),
+    ("New Releases", "isA", "Concept"), ("Classic Films", "isA", "Concept"), ("Netflix Reviews", "isA", "Concept"), ("Horror Movies", "isA", "Concept"), ("Comedy Films", "isA", "Concept"),
+    ("Fiction Books", "isA", "Concept"), ("Non-Fiction Books", "isA", "Concept"), ("Bestsellers", "isA", "Concept"), ("Genre Spotlights", "isA", "Concept"), ("Book Club Picks", "isA", "Concept"),
+    ("Fine Dining", "isA", "Activity"), ("Fast Food", "isA", "Food"), ("Local Eateries", "isA", "Location"), ("International Cuisine", "isA", "Food"), ("Coffee Shops", "isA", "Location"),
+    ("PC Game Reviews", "isA", "Concept"), ("Console Game Reviews", "isA", "Concept"), ("Indie Game Reviews", "isA", "Concept"), ("Retro Game Reviews", "isA", "Concept"), ("Mobile Game Reviews", "isA", "Concept"),
+
+    # Challenge
+    ("Spicy Food Challenge", "isA", "Activity"), ("Eating Only One Color Food", "isA", "Activity"), ("Cooking Challenges", "isA", "Activity"), ("Blindfolded Taste Test", "isA", "Activity"), ("No-Cook Challenge", "isA", "Activity"),
+    ("30-Day Workout Challenge", "isA", "Activity"), ("Yoga Challenge", "isA", "Activity"), ("Push-Up Challenge", "isA", "Activity"), ("Running Challenges", "isA", "Activity"), ("Weight Loss Challenge", "isA", "Activity"),
+    ("24 Hour Overnight Challenge", "isA", "Activity"), ("24 Hour Gaming Challenge", "isA", "Activity"), ("24 Hour No Sleep Challenge", "isA", "Activity"), ("24 Hour Survival Challenge", "isA", "Activity"),
+    ("TikTok Challenges", "isA", "Activity"), ("Viral Challenges", "isA", "Activity"), ("Social Media Challenges", "isA", "Activity"), ("Dance Challenges", "isA", "Activity"), ("Transformation Challenges", "isA", "Activity"),
+    ("TikTok Challenges", "isA", "Concept"), ("Viral Challenges", "isA", "Concept"), ("Social Media Challenges", "isA", "Concept"),
+
+    # Comedy
+    ("Character Comedy", "isA", "Concept"), ("Situational Comedy", "isA", "Concept"), ("Parody Sketches", "isA", "Concept"), ("Short Films", "isA", "Activity"), ("Improv Comedy", "isA", "Activity"),
+    ("Comedy Specials", "isA", "Concept"), ("Open Mic Nights", "isA", "Activity"), ("Jokes", "isA", "Concept"), ("Storytelling Comedy", "isA", "Activity"), ("Observational Humor", "isA", "Concept"),
+    ("Public Pranks", "isA", "Activity"), ("Friend Pranks", "isA", "Activity"), ("Family Pranks", "isA", "Activity"), ("Office Pranks", "isA", "Activity"), ("Hidden Camera Pranks", "isA", "Activity"),
+    ("Movie Parodies", "isA", "Concept"), ("Song Parodies", "isA", "Concept"), ("Commercial Parodies", "isA", "Concept"), ("Political Satire", "isA", "Concept"), ("Pop Culture Parodies", "isA", "Concept"),
+    ("Funny Videos Reactions", "isA", "Activity"), ("Music Video Reactions", "isA", "Activity"), ("Movie Trailer Reactions", "isA", "Activity"), ("Gaming Reactions", "isA", "Activity"), ("Cringe Reactions", "isA", "Activity"),
 ]
 
 # Define categories and subcategories using triples
@@ -399,6 +445,8 @@ TITLE_TEMPLATES_BY_SLOTS = {
         ("Beginner's Guide to {entity_1}", [[("Device", "isA"), ("Game", "isA"), ("Activity", "isA")]]),
         ("Advanced {entity_1} Techniques", [[("Concept", "isA"), ("Activity", "isA")]]),
         ("Deep Dive into {entity_1}", [[("Concept", "isA"), ("Location", "isA")]]),
+        ("Why I Love {entity_1}", []),
+        ("{entity_1} Explained", []),
     ],
     "2": [
         ("Epic {entity_1} Adventure: {entity_2} Edition", [[("Activity", "isA")], [("Device", "isA"), ("Game", "isA"), ("Location", "isA")]]),
@@ -411,6 +459,9 @@ TITLE_TEMPLATES_BY_SLOTS = {
         ("The Future of {entity_1} and {entity_2}", [[("Concept", "isA")], [("Concept", "isA")]]),
         ("How to Combine {entity_1} with {entity_2} for Amazing Results", [[("Food", "isA"), ("Activity", "isA")], [("Food", "isA"), ("Activity", "isA")]]),
         ("From {entity_1} to {entity_2}: My Transformation Story", [[("Activity", "isA")], [("Activity", "isA")]]),
+        ("The Truth About {entity_1} and {entity_2}", []),
+        ("{entity_1} vs {entity_2}", []),
+        ("Combining {entity_1} and {entity_2}", []),
     ],
     "3": [
         ("The Ultimate {entity_1} Guide: From {entity_2} to {entity_3}", [[("Concept", "isA")], [("Location", "isA")], [("Location", "isA")]]),
@@ -423,5 +474,7 @@ TITLE_TEMPLATES_BY_SLOTS = {
         ("The History of {entity_1}, Evolution of {entity_2}, and Future of {entity_3}", [[("Concept", "isA")], [("Concept", "isA")], [("Concept", "isA")]]),
         ("Demystifying {entity_1}, Understanding {entity_2}, and Mastering {entity_3}", [[("Concept", "isA")], [("Concept", "isA")], [("Concept", "isA")]]),
         ("Tips and Tricks for {entity_1}, {entity_2}, and {entity_3} Enthusiasts", [[("Activity", "isA")], [("Activity", "isA")], [("Activity", "isA")]]),
+        ("{entity_1}, {entity_2}, and {entity_3}: A Review", []),
+        ("My Thoughts on {entity_1}, {entity_2}, and {entity_3}", []),
     ]
 }

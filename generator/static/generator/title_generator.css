@@ -1,0 +1,210 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212; /* Dark background */
+    color: #e0e0e0; /* Light text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+/* Style for the main container to center content and add shadow */
+.container {
+    background-color: #1e1e1e; /* Dark gray container */
+    border-radius: 1rem; /* Rounded corners */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    padding: 2.5rem;
+    max-width: 1200px; /* Increased max-width for larger categories */
+    width: 100%;
+}
+/* Style for dropdown (not used in new design, but keeping for reference if needed) */
+.category-select {
+    background-color: #2d2d2d; /* Dark dropdown background */
+    color: #e0e0e0; /* Light text */
+    border: 1px solid #444; /* Dark border */
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+}
+.category-select option {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+}
+/* Updated styles for category selection */
+.category-main-selection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+/* Wrapper for each category to maintain 3x3 grid */
+.category-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+/* New rounded rectangle style for categories - made larger */
+.category-option {
+    background-color: #2d2d2d;
+    padding: 1.5rem; /* Increased padding for larger size */
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.2rem; /* Larger font size */
+    min-height: 100px; /* Minimum height to make them bigger */
+}
+.category-option:hover {
+    background-color: #3d3d3d;
+}
+
+.category-option.selected {
+    background-color: #6b46c1;
+    border-color: #8b5cf6;
+    color: white;
+}
+
+.category-option.disabled {
+    background-color: #1a1a1a;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Hide the actual checkbox */
+.category-option input[type="checkbox"] {
+    display: none;
+}
+/* Subcategory styles */
+.subcategory-wrapper {
+    margin-top: 0.5rem;
+    padding-left: 10px;
+    border-left: 2px solid #3d3d3d;
+}
+.subcategory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Flexible grid for subcategories */
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+.subcategory-label {
+    background-color: #2d2d2d; /* Subcategory pill background */
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem; /* More rounded than category */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+}
+.subcategory-label:hover {
+    background-color: #3d3d3d;
+}
+.subcategory-label.selected {
+    background-color: #553c9a; /* Darker purple when selected */
+    border-color: #6b46c1;
+    color: white;
+}
+/* NEW: Style for disabled subcategory labels */
+.subcategory-label.disabled {
+    background-color: #1a1a1a;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.6; /* Slightly dim disabled items */
+}
+.subcategory-label input[type="checkbox"] {
+    display: none; /* Hide actual subcategory checkbox */
+}
+
+/* Style for the generate button */
+.generate-button {
+    background-color: #6b46c1; /* Purple button (avoiding YouTube colors) */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out;
+    width: 100%; /* Full width button */
+    cursor: pointer;
+}
+.generate-button:hover {
+    background-color: #553c9a; /* Darker purple on hover */
+}
+/* Style for the generated title display area */
+.title-display {
+    background-color: #252525; /* Dark background */
+    border: 1px solid #444; /* Dark border */
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    font-size: 1.25rem; /* Larger font size */
+    font-weight: 600;
+    color: #a5b4fc; /* Light purple text */
+    word-wrap: break-word; /* Ensure long titles wrap */
+}
+/* Style for error messages */
+.error-message {
+    background-color: #442c2e; /* Dark red background */
+    color: #fca5a5; /* Light red text */
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+/* Loading spinner */
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left-color: #6b46c1;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+    display: none; /* Hidden by default */
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Style for the number of titles selector */
+.titles-selector {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+}
+
+/* Style for category pills */
+.category-pill {
+    display: inline-block;
+    background-color: #6b46c1;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.subcategory-pill {
+    background-color: #553c9a;
+}
+
+/* Multiple title display */
+.title-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

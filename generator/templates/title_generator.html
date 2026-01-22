@@ -1,0 +1,111 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Title Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'generator/title_generator.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-3xl font-extrabold text-gray-100 mb-6 text-center">YouTube Title Generator</h1>
+        <p class="text-gray-400 mb-8 text-center">Select 1-3 categories (and optionally subcategories) to generate catchy YouTube video titles!</p>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <form method="post" id="titleForm" class="space-y-6">
+            {% csrf_token %}
+            <div class="mb-6">
+                <label class="block text-gray-300 text-lg font-semibold mb-3">Choose Categories & Subcategories:</label>
+                <div class="category-main-selection grid grid-cols-3 gap-4">
+                    {% for main_cat_name, subcategories_dict in categories_with_entities.items %}
+                        {% if forloop.counter <= 9 %}
+                            <div class="category-wrapper">
+                                <div class="category-option {% if main_cat_name in selected_main_categories %}selected{% endif %}"
+                                    data-category="{{ main_cat_name }}">
+                                    <input type="checkbox" name="main_categories" value="{{ main_cat_name }}"
+                                        id="main_cat_{{ main_cat_name }}"
+                                        {% if main_cat_name in selected_main_categories %}checked{% endif %}>
+                                    {{ main_cat_name }}
+                                </div>
+
+                                <div id="subcategories_for_{{ main_cat_name }}" class="subcategory-wrapper"
+                                    style="display: {% if main_cat_name in selected_main_categories %}block{% else %}none{% endif %};">
+                                    <h4 class="text-gray-400 font-medium mb-2">Select Subcategories for {{ main_cat_name }}:</h4>
+                                    <div class="subcategory-grid">
+                                        {% for sub_cat_name, entities_list in subcategories_dict.items %}
+                                        {% with current_main_cat_subcats=selected_subcategories.main_cat_name %}
+                                                <label class="subcategory-label {% if main_cat_name in selected_main_categories and sub_cat_name in current_main_cat_subcats %}selected{% endif %}"
+                                                    for="sub_cat_{{ main_cat_name }}_{{ sub_cat_name }}">
+                                                    <input type="checkbox" name="subcategories_{{ main_cat_name }}"
+                                                        value="{{ sub_cat_name }}"
+                                                        id="sub_cat_{{ main_cat_name }}_{{ sub_cat_name }}"
+                                                        {% if main_cat_name in selected_main_categories and sub_cat_name in current_main_cat_subcats %}checked{% endif %}>
+                                                        {{ sub_cat_name }}
+                                                </label>
+                                            {% endwith %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label for="num_slots" class="block text-gray-300 text-lg font-semibold mb-3">Number of Slots (1-3):</label>
+                <select id="num_slots" name="num_slots" class="titles-selector">
+                    {% for i in "123" %}
+                        <option value="{{ i }}" {% if num_slots == i|add:"0" %}selected{% endif %}>{{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-6">
+                <label for="num_titles" class="block text-gray-300 text-lg font-semibold mb-3">Number of Titles to Generate:</label>
+                <select id="num_titles" name="num_titles" class="titles-selector">
+                    {% for i in "12345" %}
+                        <option value="{{ i }}" {% if num_titles == i|add:"0" %}selected{% endif %}>{{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="generate-button" id="generateButton">
+                Generate Titles
+            </button>
+            <div id="loadingSpinner" class="spinner mt-4"></div>
+        </form>
+
+        <div id="selectedCategoriesSection" class="mt-6" {% if not selected_main_categories %}style="display: none;"{% endif %}>
+            <h3 class="text-xl font-semibold text-gray-200 mb-2">Selected Categories:</h3>
+            <div id="selectedCategoriesPills" class="flex flex-wrap gap-2">
+                {% for cat in selected_main_categories %}
+                    <div class="category-pill">{{ cat }}</div>
+                {% endfor %}
+            </div>
+            <h3 class="text-xl font-semibold text-gray-200 mt-4 mb-2">Selected Subcategories:</h3>
+            <div id="selectedSubcategoriesPills" class="flex flex-wrap gap-2">
+                {% for main_cat, subcats in selected_subcategories.items %}
+                    {% for subcat in subcats %}
+                        <div class="category-pill subcategory-pill">{{ main_cat}}: {{ subcat }}</div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div id="generatedTitlesSection" class="mt-8" {% if not generated_titles %}style="display: none;"{% endif %}>
+            <h2 class="text-2xl font-bold text-gray-200 mb-4 text-center">Your Generated Titles:</h2>
+            <div id="titleList" class="title-list">
+                {% for title in generated_titles %}
+                    <div class="title-display">{{ title }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'generator/title_generator.js' %}" defer></script>
+</body>
+</html>
